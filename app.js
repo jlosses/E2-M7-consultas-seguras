@@ -21,3 +21,14 @@ async function obtenerUsuarios() {
     }
 }
 obtenerUsuarios();
+
+async function obtenerUsuarioPorEmail(email) {
+    const consulta = 'SELECT * FROM usuarios WHERE email = $1';
+    const valores = [email];
+    const resultado = await pool.query(consulta, valores);
+
+    console.log(resultado.rows);
+
+}
+obtenerUsuarioPorEmail('ana.garcia@example.com');
+obtenerUsuarioPorEmail('test@prueba.com');
